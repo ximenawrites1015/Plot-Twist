@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1428">
+<title>Meet Your Familiar | Plot Twist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#0b1428;--panel:#172945;--panel2:#203653;--gold:#d8b66d;--gold2:#f0dca9;--ink:#f5f0e5;--muted:#b7c1d1;--line:rgba(216,182,109,.25)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 0%,#263d60 0%,#0b1428 58%);padding:28px 16px 60px}
+.wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.brand{font:600 23px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold2)}a{color:var(--gold2)}.back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:20px;font-size:13px}
+header{text-align:center;margin:24px auto 30px} .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px}h1{font:600 clamp(38px,7vw,62px) 'Cormorant Garamond',serif;margin:8px 0;color:var(--gold2)}header p{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.65}
+.layout{display:grid;grid-template-columns: .9fr 1.1fr;gap:18px;align-items:start}.panel{background:linear-gradient(145deg,rgba(32,54,83,.96),rgba(18,34,58,.96));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #02081766}
+.preview{text-align:center;position:sticky;top:18px}.moon{font-size:26px;color:var(--gold);margin-bottom:10px}.pet{width:170px;height:170px;border-radius:50%;margin:8px auto 18px;display:grid;place-items:center;background:radial-gradient(circle,#425779,#172945 68%);border:1px solid #d8b66d66;box-shadow:0 0 45px #d8b66d22;font-size:88px}.petname{font:600 36px 'Cormorant Garamond',serif;color:var(--gold2)}.tagline{color:var(--muted);font-size:13px;margin-top:5px}.preview small{display:block;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin:22px 0 8px}.preview .bio{line-height:1.6;color:var(--muted);font-size:14px;min-height:45px}
+h2{font:600 27px 'Cormorant Garamond',serif;color:var(--gold2);margin:0 0 16px}.field{margin:15px 0}.field label{display:block;font-size:12px;color:var(--gold2);letter-spacing:.6px;margin-bottom:7px}.field input,.field select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#0d1b30;color:var(--ink);font:14px 'DM Sans',sans-serif;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{display:block;cursor:pointer}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#0d1b30;color:var(--muted);font-size:13px;text-align:center;transition:.15s}.choice input:checked+span{border-color:var(--gold);background:#594a2b55;color:var(--gold2);box-shadow:inset 0 0 0 1px #d8b66d44}
+button{border:0;cursor:pointer;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#e5c77f,#b88c42);color:#1b2030;font-weight:700;font-size:14px;width:100%;margin-top:12px}button:hover{filter:brightness(1.08)}.note{font-size:11px;color:#9eacc0;line-height:1.5;margin-top:12px}.saved{display:none;color:#e8d39f;background:#4c432b66;border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:12px;font-size:13px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.panel{padding:18px}.pet{width:135px;height:135px;font-size:70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><div class="brand">✦ PLOT TWIST</div><a class="back" href="index.html">← Back to the Library</a></nav>
+<header><div class="eyebrow">The Familiar Atelier</div><h1>Choose your companion</h1><p>Every writer deserves a little magic in the margins. Create a familiar to guide you through the Midnight Library.</p></header>
+<div class="layout">
+<section class="panel preview">
+<div class="moon">☾ ✧ ☽</div>
+<div class="pet" id="petIcon">🐈‍⬛</div>
+<div class="petname" id="previewName">Your familiar</div>
+<div class="tagline" id="previewTag">A curious little companion</div>
+<small>First impression</small>
+<div class="bio" id="previewBio">Your familiar's personality will shine through here.</div>
+<div class="field" style="margin-top:18px;text-align:left">
+  <label>FAMILIAR'S HAPPINESS</label>
+  <div style="height:9px;background:#0d1b30;border:1px solid var(--line);border-radius:20px;overflow:hidden">
+    <div id="happinessFill" style="height:100%;width:65%;background:linear-gradient(90deg,#b88c42,#f0dca9);transition:width .25s"></div>
+  </div>
+  <div id="happinessText" class="tagline" style="text-align:center;margin-top:7px">65% · Content</div>
+</div>
+<div id="petMessage" style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1b30;color:var(--gold2);font:italic 17px 'Cormorant Garamond',serif">"Welcome to our little corner of the library."</div>
+<div class="options" style="margin-top:12px">
+  <button type="button" onclick="petFamiliar()">♡ Pet</button>
+  <button type="button" onclick="giveTreat()">✦ Give a treat</button>
+  <button type="button" onclick="chatFamiliar()" style="grid-column:1/-1">☾ Say hello</button>
+</div>
+</section>
+<section class="panel">
+<h2>Make them yours</h2>
+<div class="field"><label for="buddyName">1. GIVE YOUR FAMILIAR A NAME</label><input id="buddyName" maxlength="24" placeholder="e.g. Ink" oninput="updatePreview()"></div>
+<div class="field"><label>2. CHOOSE A SPECIES</label><div class="options" id="species">
+<label class="choice"><input type="radio" name="species" value="Black cat" data-icon="🐈‍⬛" checked onchange="updatePreview()"><span>🐈‍⬛ Black cat</span></label>
+<label class="choice"><input type="radio" name="species" value="Owl" data-icon="🦉" onchange="updatePreview()"><span>🦉 Owl</span></label>
+<label class="choice"><input type="radio" name="species" value="Fox" data-icon="🦊" onchange="updatePreview()"><span>🦊 Fox</span></label>
+<label class="choice"><input type="radio" name="species" value="Dragon" data-icon="🐉" onchange="updatePreview()"><span>🐉 Dragon</span></label>
+<label class="choice"><input type="radio" name="species" value="Bunny" data-icon="🐇" onchange="updatePreview()"><span>🐇 Bunny</span></label>
+<label class="choice"><input type="radio" name="species" value="Star sprite" data-icon="⭐" onchange="updatePreview()"><span>⭐ Star sprite</span></label>
+</div></div>
+<div class="field"><label for="look">3. PICK AN APPEARANCE</label><select id="look" onchange="updatePreview()"><option>Midnight fur with golden eyes</option><option>Silver coat with starlight markings</option><option>Warm cinnamon with amber eyes</option><option>Cloud-white with moon-shaped markings</option><option>Deep violet with shimmering scales</option></select></div>
+<div class="field"><label>4. CHOOSE A PERSONALITY</label><div class="options">
+<label class="choice"><input type="radio" name="personality" value="Sassy and clever" checked onchange="updatePreview()"><span>😼 Sassy & clever</span></label>
+<label class="choice"><input type="radio" name="personality" value="Sweet and supportive" onchange="updatePreview()"><span>💛 Sweet & supportive</span></label>
+<label class="choice"><input type="radio" name="personality" value="Chaotic and curious" onchange="updatePreview()"><span>🌀 Chaotic & curious</span></label>
+<label class="choice"><input type="radio" name="personality" value="Mysterious and wise" onchange="updatePreview()"><span>🔮 Mysterious & wise</span></label>
+</div></div>
+<div class="field"><label for="voice">5. PICK A VOICE</label><select id="voice" onchange="updatePreview()"><option>Playful</option><option>Calm</option><option>Poetic</option><option>Witty</option><option>Encouraging</option></select></div>
+<div class="field"><label for="talent">6. THEIR SPECIAL TALENT</label><select id="talent" onchange="updatePreview()"><option>Plot-hole detective</option><option>Worldbuilding wizard</option><option>Poetry enthusiast</option><option>Character whisperer</option><option>Organization expert</option></select></div>
+<button onclick="saveBuddy()">Save my familiar ✦</button>
+<div class="saved" id="savedMessage" role="status">✦ Your familiar has been saved in this browser!</div>
+<p class="note">Prototype note: this preview saves your familiar on this device using browser storage. It is not connected to user accounts yet. Account syncing and the AI chat feature will be added in a later step.</p>
+</section>
+</div>
+</div>
+<script>
+let happiness=65;
+function setPetMessage(message){document.getElementById('petMessage').textContent='"'+message+'"'}
+function updateHappiness(amount){
+ happiness=Math.max(0,Math.min(100,happiness+amount));
+ document.getElementById('happinessFill').style.width=happiness+'%';
+ document.getElementById('happinessText').textContent=happiness+'% · '+(happiness>=80?'Delighted':happiness>=50?'Content':happiness>=25?'A little sleepy':'Needs some attention');
+}
+function petFamiliar(){
+ const name=document.getElementById('buddyName').value.trim()||'Your familiar';
+ setPetMessage('Prrrr. '+name+' leans into your hand. That was nice.');
+ updateHappiness(7);
+ document.getElementById('petIcon').style.transform='scale(1.12)';
+ setTimeout(()=>document.getElementById('petIcon').style.transform='scale(1)',220);
+}
+function giveTreat(){
+ const name=document.getElementById('buddyName').value.trim()||'Your familiar';
+ setPetMessage('A treat?! '+name+' accepts it with great dignity. And immediately wants another.');
+ updateHappiness(12);
+}
+function chatFamiliar(){
+ const personality=getChoice('personality');
+ const lines={
+  'Sassy and clever':'Have you considered giving your villain a more complicated motivation? Just a thought. I am always right.',
+  'Sweet and supportive':'You do not have to solve the whole story today. One little idea is enough to begin.',
+  'Chaotic and curious':'I have questions. Many questions. First: what if the mysterious door is actually a portal?',
+  'Mysterious and wise':'Every story leaves clues. Sometimes the quietest detail matters most.'
+ };
+ setPetMessage(lines[personality]||'Tell me about the story you are dreaming up.');
+}
+function getChoice(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
+function updatePreview(){
+ const name=document.getElementById('buddyName').value.trim()||'Your familiar';
+ const species=document.querySelector('input[name="species"]:checked');
+ const personality=getChoice('personality');
+ const icon=species?species.dataset.icon:'✨';
+ document.getElementById('petIcon').textContent=icon;
+ document.getElementById('previewName').textContent=name;
+ document.getElementById('previewTag').textContent=species?species.value+' · '+personality:'A curious little companion';
+ document.getElementById('previewBio').textContent=(name==='Your familiar'?'Your companion':name)+' is '+personality.toLowerCase()+', with a talent for '+document.getElementById('talent').value.toLowerCase()+'.';
+}
+function saveBuddy(){
+ const species=document.querySelector('input[name="species"]:checked');
+ const buddy={name:document.getElementById('buddyName').value.trim()||'My Familiar',species:species.value,appearance:document.getElementById('look').value,personality:getChoice('personality'),voice:document.getElementById('voice').value,talent:document.getElementById('talent').value};
+ localStorage.setItem('plotTwistFamiliar',JSON.stringify(buddy));
+ const msg=document.getElementById('savedMessage');msg.style.display='block';msg.textContent='✦ '+buddy.name+' has been saved in this browser!';
+}
+(function loadBuddy(){try{const b=JSON.parse(localStorage.getItem('plotTwistFamiliar')||'null');if(!b)return;document.getElementById('buddyName').value=b.name;document.querySelector('input[name="species"][value="'+b.species+'"]').checked=true;document.getElementById('look').value=b.appearance;document.querySelector('input[name="personality"][value="'+b.personality+'"]').checked=true;document.getElementById('voice').value=b.voice;document.getElementById('talent').value=b.talent;updatePreview()}catch(e){}})();
+document.getElementById('petIcon').style.transition='transform .22s ease';
+</script>
+</body>
+</html>
