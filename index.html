@@ -36,7 +36,17 @@ main{padding:30px clamp(18px,4vw,55px) 65px;max-width:1450px;width:100%;margin:a
 <main><div class="top"><span>A quiet place for loud ideas</span><time id="date"></time></div>
 
 <section class="view active" id="home"><div class="hero"><div class="eyebrow">Welcome to your library</div><h2>Every story has a little <em>twist.</em></h2><p>Build worlds, untangle plots, meet your characters and keep every brilliant detail in one place. This is your writing room. Pull up a chair.</p><button class="btn primary" onclick="go('projects')">Enter your projects ↗</button></div>
-<div class="heading"><div><h3>Choose your next adventure</h3><p>Little doors leading to very big ideas.</p></div></div>
+
+<div class="card" style="margin:22px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow">A little visitor awaits</div>
+    <h3 style="font:600 27px 'Cormorant Garamond',serif;color:var(--gold2);margin:8px 0">Your familiar is waiting. ☾</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">Choose a magical companion to guide you through the Midnight Library.</p>
+  </div>
+  <a href="buddy-plus.html" class="btn primary" style="text-decoration:none;display:inline-block">Meet Your Familiar ✦</a>
+</div>
+
+  <div class="heading"><div><h3>Choose your next adventure</h3><p>Little doors leading to very big ideas.</p></div></div>
 <div class="grid">
 <div class="card tile" onclick="go('plot')"><div class="icon">✧</div><h4>Plot Lab</h4><p>Explore story arcs, stakes, conflict and unexpected turns.</p></div>
 <div class="card tile" onclick="go('characters')"><div class="icon">♙</div><h4>Character Studio</h4><p>Give your cast motives, contradictions and room to grow.</p></div>
